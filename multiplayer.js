@@ -222,8 +222,7 @@
     if (hit) { const k = B.muts.find(k => { let o = hit.object; while (o) { if (o === k.m) return true; o = o.parent; } return false; }); if (k) { k.hp--; if (k.hp <= 0) SK.killMut(k); } end = hit.point; }
     else end = d.y < -.01 ? pos.clone().add(d.clone().multiplyScalar(-pos.y / d.y)) : pos.clone().add(d.clone().multiplyScalar(60));
     if (Math.random() < .065) { const hs = SK.hostileSquads(B.team).filter(o => o.s.m.position.y < 3); if (hs.length) { const o = hs[0 | Math.random() * hs.length]; o.s.hp -= .6; if (o.s.hp <= 0) o.kill(o.s); end = o.s.m.position.clone(); } }
-    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos.clone().add(new THREE.Vector3(0, -.5, 0)), end]), new THREE.LineBasicMaterial({ color: 0xffd27a }));
-    SK.scene.add(l); SK.fx.push({ m: l, t: 0, ttl: .06, line: true });
+    SK.tracer({ x: pos.x, y: pos.y - .5, z: pos.z }, end);
   }
   function mgTick() {
     const n = performance.now(), dt = Math.min(.1, (n - lastT) / 1000); lastT = n;
